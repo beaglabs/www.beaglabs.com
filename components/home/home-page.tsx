@@ -1,7 +1,7 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { ArrowRight, ArrowUpRight, Blocks, Bot, Handshake, Landmark, Layers, ScrollText, Store, TerminalSquare } from "lucide-react"
-import { GroovyNeon } from "@/components/groovy-neon"
+import { ConciergeEmail } from "./concierge"
 import { BriefRequestForm } from "@/components/brief-request-form"
 import { StripeArc, SunriseFoot } from "@/components/home/sunrise-foot"
 import { company } from "@/data/company"
@@ -17,7 +17,6 @@ const PAPYRUS = "https://papyrus.beaglabs.com"
 const container = "mx-auto w-[min(1240px,100%-32px)]"
 const tag = "inline-flex items-center gap-2 rounded-[2px] border-[1.5px] border-[#1a1714] bg-[#e5632f] px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[.16em] text-[#1a1714] shadow-[3px_3px_0_#1a1714]"
 const buttonPrimary = "inline-flex items-center gap-2 rounded-md border-2 border-[#1a1714] bg-[#e5632f] px-7 py-3.5 text-[17px] font-semibold text-[#1a1714] shadow-[3px_3px_0_#1a1714] transition hover:-translate-x-px hover:-translate-y-px hover:bg-[#f7c995] hover:shadow-[4px_4px_0_#1a1714]"
-const buttonOutline = "inline-flex items-center gap-2 rounded-md border-2 border-[#1a1714] bg-[#fffaf4] px-7 py-3.5 text-[17px] font-semibold text-[#1a1714] shadow-[3px_3px_0_#1a1714] transition hover:-translate-x-px hover:-translate-y-px hover:bg-[#fde3c8] hover:shadow-[4px_4px_0_#1a1714]"
 const buttonDark = "inline-flex items-center gap-2 rounded-md border-2 border-[#1a1714] bg-[#1a1714] px-5 py-2.5 font-semibold text-[#fafafa] transition hover:-translate-y-px hover:bg-[#e5632f] hover:text-[#1a1714]"
 const display = "font-display font-extrabold tracking-[-.025em] [font-variation-settings:'SOFT'_100,'WONK'_1,'opsz'_144]"
 const sectionTitle = `${display} text-[length:clamp(2.2rem,4.6vw,3.7rem)] leading-[.98]`
@@ -41,19 +40,16 @@ function SectionHead({ title, lede, left = false }: { title: ReactNode; lede?: R
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden pt-24 sm:pt-28">
+    <section className="relative overflow-hidden pt-24 sm:pt-28 lg:pt-32">
       <div className={`${container} relative z-10 grid justify-items-center gap-7 text-center`}>
         <Tag>GovCon solutions + product studio · NAICS 541511</Tag>
-        <h1 className={`${display} max-w-[19ch] text-[length:clamp(2.6rem,6.2vw,4.9rem)] leading-[1]`}>
-          We build <span className="home-neon"><GroovyNeon text="groovy" /></span> software <em className="font-bold italic text-[#e5632f]">for the public mission.</em>
+        <h1 className={`${display} max-w-[22ch] min-w-0 text-balance text-[length:clamp(1.9rem,8.7vw,5.2rem)] leading-[.98] md:text-[length:clamp(3rem,6.6vw,5.2rem)]`}>
+          We use superintelligence to accellerate R&amp;D and build <em className="font-bold italic text-[#e5632f]">awesome software</em>
         </h1>
-        <p className="max-w-[46rem] text-[1.2rem] leading-[1.55] text-[#5b4a3d]">
-          Beag Labs is a small-business studio for custom software and AI agents. Federal, defense and SLED teams bring us a mission problem; we scope it, build it inside their boundary, carry it through the ATO and keep it running.
+        <p className="max-w-[43rem] text-lg leading-[1.55] text-[#5b4a3d] sm:text-[1.2rem]">
+          Beag Labs builds custom software and AI agents for federal, defense, state and local teams. We take projects from the first prototype through authorization and ongoing operations.
         </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <a className={buttonPrimary} href="#solution-brief">Get our solution brief <ArrowRight className={icon} /></a>
-          <Link className={buttonOutline} href="/contact">Talk to the studio <ArrowUpRight className={icon} /></Link>
-        </div>
+        <ConciergeEmail compact />
       </div>
       <SunriseFoot />
     </section>
@@ -241,7 +237,7 @@ const WAYS = [
 
 function WaysToBuy() {
   return (
-    <section className="bg-[#fdeee1] py-16 sm:py-24">
+    <section id="how-to-buy" className="scroll-mt-36 bg-[#fdeee1] py-16 sm:py-24">
       <div className={`${container} grid items-start gap-12 lg:grid-cols-[1fr_2fr]`}>
         <div className="grid justify-items-start gap-5">
           <h2 className={sectionTitle}>Ways to work with us</h2>
@@ -266,7 +262,7 @@ function WaysToBuy() {
 
 function Cta() {
   return (
-    <section id="solution-brief" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#fde3c8] to-[#f5e1cc] pb-24 pt-24 text-center">
+    <section id="solution-brief" className="relative scroll-mt-36 overflow-hidden bg-gradient-to-b from-[#fde3c8] to-[#f5e1cc] pb-24 pt-24 text-center">
       <StripeArc className="pointer-events-none absolute left-[6%] top-10 hidden md:block" width={220} />
       <StripeArc className="pointer-events-none absolute right-[10%] top-36 hidden lg:block" width={150} />
       <div className={`${container} relative z-10 grid justify-items-center gap-8`}>
@@ -292,6 +288,14 @@ export function HomePage() {
       <Engagement />
       <StudioProduct />
       <WaysToBuy />
+      <section id="concierge" className={`${container} grid scroll-mt-32 items-center gap-8 py-16 md:grid-cols-2 sm:py-24`}>
+        <div>
+          <Tag>Beag Labs concierge</Tag>
+          <h2 className={`${sectionTitle} my-5`}>Email the studio</h2>
+          <p className="text-lg leading-relaxed text-[#5b4a3d]">Ask a question, describe a project or request a demo. Our team reviews each reply before it reaches your inbox. Please leave out sensitive information.</p>
+        </div>
+        <ConciergeEmail />
+      </section>
       <Cta />
     </>
   )
