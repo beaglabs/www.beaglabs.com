@@ -26,14 +26,16 @@ export function ConciergeEmail({ compact = false }: { compact?: boolean }) {
 
   if (compact) {
     return (
-      <div className="flex min-w-0 flex-wrap items-center justify-center gap-3 font-semibold">
-        Message us at
-        <button type="button" onClick={copy} aria-label={`Copy ${email}`}
-          className="inline-flex max-w-full cursor-pointer items-center gap-2 rounded-full border-2 bg-[#fffaf4] px-3 py-2 font-mono text-[clamp(.7rem,3.3vw,.9rem)] font-medium shadow-[3px_3px_0_#1a1714] transition hover:-translate-y-px active:translate-y-px">
-          <Mail size={16} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{email}</span><Icon size={16} className="shrink-0" />
+      <div className="relative mt-6 inline-flex max-w-full items-center rounded-full border-2 bg-[#fffaf4] shadow-[3px_3px_0_#1a1714]">
+        <a href={`mailto:${email}`} className="flex min-w-0 items-center gap-2 rounded-l-full px-3 py-3 font-mono text-[clamp(.72rem,3.35vw,.9rem)] font-medium hover:underline">
+          <Mail size={16} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{email}</span>
+        </a>
+        <button type="button" onClick={copy} aria-label={`Copy ${email}`} title="Copy email address"
+          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-r-full border-l-2 bg-[#f7c995] transition hover:bg-[#e5632f]">
+          <Icon size={17} />
         </button>
-        <span role="status" className={status === "failed" ? "w-full text-sm" : "sr-only"}>
-          {status === "failed" ? <>Can’t copy here. Please {mailLink}.</> : status === "copied" ? "Copied." : ""}
+        <span role="status" className="absolute inset-x-0 top-full mt-2 text-sm font-semibold">
+          {status === "failed" ? "Copy unavailable. Select the address above." : status === "copied" ? "Email address copied." : ""}
         </span>
       </div>
     )

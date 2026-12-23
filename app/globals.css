@@ -483,12 +483,12 @@
 
 /* ── home page (components/home), laid out like papyrus.beaglabs.com ── */
 /* The ribbon foot under the centred hero: the sun rises, then the lanes wipe in left to right. */
-.home-foot { position: relative; display: block; width: 100%; height: 420px; margin-top: -2rem; }
+.home-foot { position: relative; display: block; width: 100%; height: clamp(300px, 28vw, 460px); margin-top: clamp(-8rem, 5rem - 13vw, -2rem); }
 .home-foot-ribbon { animation: home-ribbon-in 1.6s cubic-bezier(.16, 1, .3, 1) both; }
 .home-foot-sun { transform-box: view-box; transform-origin: 1130px 150px; animation: home-sun-in 1.4s .2s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes home-ribbon-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes home-sun-in { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-@media (max-width: 760px) { .home-foot { height: 220px; } }
+@media (max-width: 760px) { .home-foot { height: 230px; margin-top: 0; } }
 
 /* "groovy" in neon, inline in a centred headline instead of hung off the left edge. */
 .home-neon { display: inline-block; transform: rotate(-4deg); font-size: .62em; vertical-align: -.08em; }

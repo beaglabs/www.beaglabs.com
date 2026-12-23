@@ -40,14 +40,14 @@ function SectionHead({ title, lede, left = false }: { title: ReactNode; lede?: R
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden pt-24 sm:pt-28 lg:pt-32">
-      <div className={`${container} relative z-10 grid justify-items-center gap-7 text-center`}>
-        <Tag>GovCon solutions + product studio · NAICS 541511</Tag>
-        <h1 className={`${display} max-w-[22ch] min-w-0 text-balance text-[length:clamp(1.9rem,8.7vw,5.2rem)] leading-[.98] md:text-[length:clamp(3rem,6.6vw,5.2rem)]`}>
-          We use superintelligence to accellerate R&amp;D and build <em className="font-bold italic text-[#e5632f]">awesome software</em>
+    <section className="relative overflow-hidden pt-[5.75rem] sm:pt-28">
+      <div className={`${container} relative z-10 flex flex-col items-center text-center`}>
+        <h1 className={`${display} text-[length:clamp(2rem,11.1vw,6.75rem)] leading-[.96]`}>
+          Faster R&amp;D.{" "}
+          <em className="block font-bold italic text-[#bd431b]">Better software.</em>
         </h1>
-        <p className="max-w-[43rem] text-lg leading-[1.55] text-[#5b4a3d] sm:text-[1.2rem]">
-          Beag Labs builds custom software and AI agents for federal, defense, state and local teams. We take projects from the first prototype through authorization and ongoing operations.
+        <p className="mt-6 max-w-[33rem] text-balance text-[1.0625rem] leading-[1.5] text-[#49372b] sm:text-xl">
+          We use superintelligence to build software and AI agents for government teams.
         </p>
         <ConciergeEmail compact />
       </div>
@@ -91,7 +91,7 @@ function Marquee() {
   const row = [...ENVIRONMENTS, ...ENVIRONMENTS]
   return (
     <section className="border-y border-[#1a171426] bg-[#fde3c8] pb-9 pt-6">
-      <p className="mb-5 text-center font-semibold">We build inside the environments and systems your agency already runs</p>
+      <p className="mb-5 text-center font-semibold">We build on the systems your agency already uses</p>
       <div className="home-marquee overflow-hidden">
         <div className="home-marquee-track flex w-max gap-4">
           {row.map((name, index) => (
@@ -109,16 +109,16 @@ function Marquee() {
 /* ------------------------------------------------------------------ Core competencies */
 
 const COMPETENCIES = [
-  { title: "Custom mission applications", body: "Case management, intake portals, dashboards and internal tools designed with the people who use them and built on your data, your identity provider and your hosting.", points: ["Product discovery and UX", "Full-stack engineering", "Code and IP delivered to you"], icon: <Blocks />, tone: "#e9c896" },
-  { title: "AI agents and automation", body: "Agents that take the manual, cross-system work off your staff: reading documents, preparing packages and moving records, with a person approving anything consequential.", points: ["Document and records workflows", "Human approval on every risky step", "Every action on the audit trail"], icon: <Bot />, tone: "#f7b267" },
-  { title: "Legacy modernization", body: "COBOL, mainframe screens and SOAP services understood, wrapped and moved forward one workflow at a time, without a big-bang rewrite or a frozen mission.", points: ["System and data mapping", "API layers over legacy cores", "Incremental cutover plans"], icon: <TerminalSquare />, tone: "#e5632f" },
+  { title: "Custom mission applications", body: "We design case management tools, intake portals and dashboards with the people who use them. Each app works with your existing data and sign-in system.", points: ["Product discovery and UX", "Full-stack engineering", "Code and IP delivered to you"], icon: <Blocks />, tone: "#e9c896" },
+  { title: "AI agents and automation", body: "Agents read documents, prepare review packages and move records between systems. Your staff approves consequential actions.", points: ["Document and records workflows", "Human approval on every risky step", "Every action on the audit trail"], icon: <Bot />, tone: "#f7b267" },
+  { title: "Legacy modernization", body: "We connect new tools to your COBOL programs, mainframes and SOAP services. Your team can switch one workflow at a time while the rest keep running.", points: ["System and data mapping", "API layers over legacy cores", "Incremental cutover plans"], icon: <TerminalSquare />, tone: "#e5632f" },
 ]
 
 function Competencies() {
   return (
     <section className="py-16 sm:py-24">
       <div className={container}>
-        <SectionHead title="Core competencies" lede="What a contracting officer would find under 541511 on our capability statement, and what your program office actually gets." />
+        <SectionHead title="What we build" lede="Start with one task your team wants to improve, like reviewing a case file or moving records between systems." />
         <div className="grid gap-6 md:grid-cols-3">
           {COMPETENCIES.map(card => (
             <article key={card.title} className="relative grid content-start gap-4 overflow-hidden rounded-md border-2 border-[#1a1714] bg-[#fffaf4] p-8 shadow-[4px_4px_0_#1a1714] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#1a1714]">
@@ -164,8 +164,8 @@ function Deliverables({ phase, rows }: { phase: string; rows: [string, string][]
 }
 
 const PHASES = [
-  { label: "Discovery", title: "Start with the mission, not a demo", body: "We sit with your program office and the people doing the work, map the systems and the boundary, and write a solution brief that is specific enough to price and to buy.", rows: [["Solution brief", "Problem, users and outcomes"], ["Architecture", "Hosting, identity, data flows"], ["Rough order", "Scope, team and timeline"], ["Buying path", "The vehicle that fits"]] },
-  { label: "Prototype", title: "Working software in weeks, in your environment", body: "A thin, real slice running where it will live, put in front of real users early. Feedback lands while it is cheap, and leadership sees progress instead of slides.", rows: [["Prototype", "Deployed inside your boundary"], ["User sessions", "Every sprint, with your staff"], ["Demo", "For leadership and stakeholders"], ["Backlog", "Prioritized with the program"]] },
+  { label: "Discovery", title: "Map the work with your team", body: "We sit with your program office and the people doing the work, map the systems and the boundary, and write a solution brief that is specific enough to price and to buy.", rows: [["Solution brief", "Problem, users and outcomes"], ["Architecture", "Hosting, identity, data flows"], ["Rough order", "Scope, team and timeline"], ["Buying path", "The vehicle that fits"]] },
+  { label: "Prototype", title: "Working software in weeks, in your environment", body: "Your staff tries one complete workflow in your environment. We use their feedback to fix problems early and decide what to build next.", rows: [["Prototype", "Deployed inside your boundary"], ["User sessions", "Every sprint, with your staff"], ["Demo", "For leadership and stakeholders"], ["Backlog", "Prioritized with the program"]] },
   { label: "Build + ATO", title: "Security and authorization in the plan from day one", body: "We build on hardened foundations and keep the evidence as we go: every agent action recorded, access tied to your identity provider, documentation your assessors can work from.", rows: [["Production release", "Hardened and tested"], ["Security docs", "Inputs for your SSP and controls"], ["Audit trail", "Who, what and why, recorded"], ["Runbooks", "Install, operate, recover"]] },
   { label: "Transition", title: "Yours to keep, with us on call", body: "You get the code, the documentation and the knowledge transfer. Keep us on for sustainment and new features, or run it yourself; either way nothing phones home to us.", rows: [["Source and IP", "Delivered per your contract"], ["Training", "For admins and end users"], ["Sustainment", "Optional, sized to need"], ["Roadmap", "Next increments, if you want them"]] },
 ] satisfies { label: string; title: string; body: string; rows: [string, string][] }[]
@@ -178,7 +178,7 @@ function Engagement() {
         <SectionHead title={<>How we work. <span className="text-[#8f7a68]">From kickoff to sustainment.</span></>} />
         <div className="grid gap-10 pb-8">
           {PHASES.map((phase, index) => (
-            <article key={phase.label} className="grid items-center gap-10 rounded-md border-2 border-[#1a1714] p-6 shadow-[6px_6px_0_#1a1714] md:sticky md:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" style={{ top: `${96 + index * 22}px`, background: index === 2 ? "#fde3c8" : "#fffaf4" }}>
+            <article key={phase.label} className="grid items-center gap-10 rounded-md border-2 border-[#1a1714] p-6 shadow-[6px_6px_0_#1a1714] md:sticky md:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" style={{ top: `${124 + index * 22}px`, background: index === 2 ? "#fde3c8" : "#fffaf4" }}>
               <div className="grid justify-items-start gap-4">
                 <span className="inline-flex items-center gap-2.5 text-[.95rem] font-bold">
                   <b className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#1a1714] bg-[#e5632f] text-[.8rem] shadow-[2px_2px_0_#1a1714]">{String(index + 1).padStart(2, "0")}</b>
@@ -266,8 +266,8 @@ function Cta() {
       <StripeArc className="pointer-events-none absolute left-[6%] top-10 hidden md:block" width={220} />
       <StripeArc className="pointer-events-none absolute right-[10%] top-36 hidden lg:block" width={150} />
       <div className={`${container} relative z-10 grid justify-items-center gap-8`}>
-        <h2 className={`${sectionTitle} max-w-[18ch]`}>Have a mission problem worth building for?</h2>
-        <p className="-mt-3 max-w-[36rem] text-[1.1rem] leading-[1.55] text-[#5b4a3d]">Get the four-page solution brief: what we build, how an engagement runs and how to buy it.</p>
+        <h2 className={`${sectionTitle} max-w-[18ch]`}>Get the Beag Labs solution brief</h2>
+        <p className="-mt-3 max-w-[36rem] text-[1.1rem] leading-[1.55] text-[#5b4a3d]">See what we build, what your team receives at each stage and how to buy our services in a four-page PDF.</p>
         <div className="w-full max-w-[34rem] rounded-md border-2 border-[#1a1714] bg-[#fffaf4] p-6 text-left shadow-[6px_6px_0_#1a1714] sm:p-8">
           <p className={`${mono} mb-4 text-[#c2410c]`}>Solution brief · 4-page PDF</p>
           <BriefRequestForm briefType="services" placement="hero" stacked />
