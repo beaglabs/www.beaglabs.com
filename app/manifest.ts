@@ -1,10 +1,11 @@
 import type { MetadataRoute } from 'next'
+import { homeDescription, homeTitle } from '@/data/home'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Beag Labs — Agentic Modernization',
+    name: homeTitle,
     short_name: 'Beag Labs',
-    description: 'Document automation, internal app development and legacy modernization using customer-hosted AI.',
+    description: homeDescription,
     start_url: '/',
     scope: '/',
     display: 'browser',

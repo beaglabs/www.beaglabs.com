@@ -1,3 +1,4 @@
+import { homeDescription, homeHeadline, homeTitle } from '@/data/home'
 import { ImageResponse } from 'next/og'
 import { FRAUNCES_700_ITALIC_B64, FRAUNCES_800_B64, JETBRAINS_MONO_700_B64, WORK_SANS_400_B64, decodeFont } from '@/lib/og-fonts'
 import { splitHeadline } from '@/lib/headline'
@@ -13,18 +14,18 @@ const DISPLAY = 'Fraunces'
 const BODY = 'Work Sans'
 const MONO = 'JetBrains Mono'
 
-// Must stay in sync with the home hero in components/home/home-page.tsx.
 export const HOME_OG = {
-  title: 'We build groovy software for the public mission.',
-  before: 'We build groovy software',
-  slab: 'for the public mission.',
-  after: '',
-  description: 'A small-business studio for custom software and AI agents. We build inside your boundary and carry it through the ATO.',
-  label: 'GovCon studio · NAICS 541511',
+  title: homeTitle,
+  before: homeHeadline.first,
+  slab: homeHeadline.second,
+  description: homeDescription,
+  label: 'Beag Labs',
+  home: true,
 } as const
 
 export type OgImageInput = {
   title: string
+  home?: boolean
   /** Optional explicit headline split; `slab` is set in orange italic. Otherwise the title's last word(s) are. */
   before?: string
   slab?: string
@@ -107,9 +108,9 @@ export async function renderOgImage(input: OgImageInput) {
   const slab = input.slab ?? autoSlab
   const after = input.slab ? input.after ?? '' : autoAfter
   const description = truncate(input.description || '', 160)
-  const label = truncate(input.label || HOME_OG.label, 44)
+  const label = truncate(input.label || 'GovCon studio · NAICS 541511', 44)
   const date = formatDate(input.date)
-  const size = headlineSize([before, slab, after].join(' ').trim())
+  const size = input.home ? 96 : headlineSize([before, slab, after].join(' ').trim())
   const fonts = getFonts()
 
   return new ImageResponse(
@@ -127,12 +128,19 @@ export async function renderOgImage(input: OgImageInput) {
         <div style={{ display: 'flex', alignSelf: 'flex-start', alignItems: 'center', backgroundColor: ORANGE, border: `2px solid ${INK}`, borderRadius: 3, boxShadow: `4px 4px 0 ${INK}`, padding: '7px 14px', fontFamily: MONO, fontSize: 15, letterSpacing: 2.6, textTransform: 'uppercase' }}>
           <div style={{ display: 'flex', width: 9, height: 9, backgroundColor: INK, marginRight: 11 }} />{label}
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', marginTop: 30, fontFamily: DISPLAY, fontWeight: 800, fontSize: size, lineHeight: 1.02, letterSpacing: -1.6 }}>
-          {words(before, {})}
-          {words(slab, { fontStyle: 'italic', fontWeight: 700, color: ORANGE })}
-          {words(after, {})}
-        </div>
-        {description ? <div style={{ display: 'flex', maxWidth: 760, marginTop: 22, fontSize: 24, lineHeight: 1.4, color: CHARCOAL }}>{description}</div> : null}
+        {input.home ? (
+          <div style={{ display: 'flex', flexDirection: 'column', marginTop: 30, fontFamily: DISPLAY, fontSize: size, lineHeight: 1.02, letterSpacing: -1.6 }}>
+            <div style={{ display: 'flex', fontWeight: 800 }}>{before}</div>
+            <div style={{ display: 'flex', fontStyle: 'italic', fontWeight: 700, color: '#bd431b' }}>{slab}</div>
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexWrap: 'wrap', marginTop: 30, fontFamily: DISPLAY, fontWeight: 800, fontSize: size, lineHeight: 1.02, letterSpacing: -1.6 }}>
+            {words(before, {})}
+            {words(slab, { fontStyle: 'italic', fontWeight: 700, color: ORANGE })}
+            {words(after, {})}
+          </div>
+        )}
+        {description ? <div style={{ display: 'flex', maxWidth: input.home ? 700 : 760, marginTop: 22, fontSize: input.home ? 30 : 24, lineHeight: 1.4, color: CHARCOAL }}>{description}</div> : null}
       </div>
     </div>,
     {

@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Blocks, Bot, Handshake, Landmark, Layers, Scr
 import { ConciergeEmail } from "./concierge"
 import { BriefRequestForm } from "@/components/brief-request-form"
 import { StripeArc, SunriseFoot } from "@/components/home/sunrise-foot"
+import { homeDescription, homeHeadline } from "@/data/home"
 import { company } from "@/data/company"
 
 /*
@@ -43,11 +44,11 @@ function Hero() {
     <section className="relative overflow-hidden pt-[5.75rem] sm:pt-28">
       <div className={`${container} relative z-10 flex flex-col items-center text-center`}>
         <h1 className={`${display} text-[length:clamp(2rem,11.1vw,6.75rem)] leading-[.96]`}>
-          Faster R&amp;D.{" "}
-          <em className="block font-bold italic text-[#bd431b]">Better software.</em>
+          {homeHeadline.first}{" "}
+          <em className="block font-bold italic text-[#bd431b]">{homeHeadline.second}</em>
         </h1>
         <p className="mt-6 max-w-[33rem] text-balance text-[1.0625rem] leading-[1.5] text-[#49372b] sm:text-xl">
-          We use superintelligence to build software and AI agents for government teams.
+          {homeDescription}
         </p>
         <ConciergeEmail compact />
       </div>

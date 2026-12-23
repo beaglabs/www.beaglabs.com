@@ -5,6 +5,7 @@ import { Navbar } from '@/components/navbar'
 import { CookieConsentBanner, PosthogConsentGate } from '@/components/cookie-consent-banner'
 import { CustomerIoPageViews } from '@/components/customerio-page-views'
 import { Toaster } from '@/components/ui/sonner'
+import { homeDescription, homeTitle } from '@/data/home'
 import './globals.css'
 
 // Same three faces as the Papyrus capability statements: Fraunces (soft, wonky) for headlines,
@@ -32,19 +33,21 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
 })
 
-const homeDescription =
-  'Beag Labs is a GovCon solutions and product studio (NAICS 541511). We build custom software and AI agents for federal, defense and SLED teams, inside your boundary and through the ATO.'
-
-const homeOgImage = 'https://beaglabs.com/og?variant=home&v=2026-11-20-studio'
+const homeOgImage = {
+  url: 'https://beaglabs.com/og?variant=home&v=2026-12-22-rd',
+  width: 1200,
+  height: 630,
+  alt: homeTitle,
+  type: 'image/png',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://beaglabs.com'),
   title: {
     template: '%s — Beag Labs',
-    default: 'Beag Labs | GovCon Solutions and Product Studio',
+    default: homeTitle,
   },
-  description:
-    homeDescription,
+  description: homeDescription,
   alternates: {
     canonical: '/',
   },
@@ -56,25 +59,17 @@ export const metadata: Metadata = {
   applicationName: 'Beag Labs',
   manifest: '/manifest.webmanifest',
   openGraph: {
-    title: 'We build software for the public mission — Beag Labs',
+    title: homeTitle,
     description: homeDescription,
     url: 'https://beaglabs.com',
     siteName: 'Beag Labs',
-    images: [
-      {
-        url: homeOgImage,
-        width: 1200,
-        height: 630,
-        alt: 'Beag Labs — We build groovy software for the public mission',
-        type: 'image/png',
-      },
-    ],
+    images: [homeOgImage],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'We build software for the public mission — Beag Labs',
+    title: homeTitle,
     description: homeDescription,
     images: [homeOgImage],
     creator: '@beaglabs',
