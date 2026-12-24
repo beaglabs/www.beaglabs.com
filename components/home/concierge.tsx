@@ -5,7 +5,7 @@ import { Check, Copy, Mail } from "lucide-react"
 
 const email = "agent@concierge.beaglabs.com"
 
-export function ConciergeEmail({ compact = false }: { compact?: boolean }) {
+export function ConciergeEmail({ compact = false, subject }: { compact?: boolean; subject?: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle")
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -22,12 +22,13 @@ export function ConciergeEmail({ compact = false }: { compact?: boolean }) {
   }
 
   const Icon = status === "copied" ? Check : Copy
-  const mailLink = <a className="font-semibold underline underline-offset-4" href={`mailto:${email}`}>open a new email</a>
+  const mailto = `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`
+  const mailLink = <a className="font-semibold underline underline-offset-4" href={mailto}>open a new email</a>
 
   if (compact) {
     return (
       <div className="relative mt-6 inline-flex max-w-full items-center rounded-full border-2 bg-[#fffaf4] shadow-[3px_3px_0_#1a1714]">
-        <a href={`mailto:${email}`} className="flex min-w-0 items-center gap-2 rounded-l-full px-3 py-3 font-mono text-[clamp(.72rem,3.35vw,.9rem)] font-medium hover:underline">
+        <a href={mailto} className="flex min-w-0 items-center gap-2 rounded-l-full px-3 py-3 font-mono text-[clamp(.72rem,3.35vw,.9rem)] font-medium hover:underline">
           <Mail size={16} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{email}</span>
         </a>
         <button type="button" onClick={copy} aria-label={`Copy ${email}`} title="Copy email address"

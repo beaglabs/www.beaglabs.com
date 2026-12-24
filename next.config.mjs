@@ -44,8 +44,7 @@ const nextConfig = {
         destination: '/capabilities',
         permanent: true,
       })),
-      // The trust page was retired; its deployment and security story lives on the Papyrus page.
-      { source: '/trust/:path*', destination: '/products/papyrus', permanent: true },
+      { source: '/trust/:path*', destination: 'https://papyrus.beaglabs.com', permanent: true },
     ]
   },
   async rewrites() {

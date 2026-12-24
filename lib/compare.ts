@@ -144,7 +144,7 @@ export function getGuide(slug: string) {
   return guides.find((guide) => guide.slug === slug)
 }
 
-/** Papyrus' marketing page lives at /products/papyrus, so its sourced profile gets its own slug. */
+/** Keep the published URL for Papyrus' sourced profile. */
 export const BEAG_PROFILE_SLUG = 'papyrus-by-beaglabs'
 
 export function profileSlug(platform: Pick<Platform, 'slug' | 'isBeag'>) {

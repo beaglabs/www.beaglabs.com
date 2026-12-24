@@ -6,7 +6,7 @@ import { BriefRequestNav } from '@/components/brief-request-nav'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import * as MenuPrimitive from '@radix-ui/react-navigation-menu'
-import { ArrowRight, BookOpen, Bot, ChevronDown, FileText, Layers, LifeBuoy, Mail, Menu, Newspaper, Scale, ScrollText, X } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronDown, FileText, Layers, LifeBuoy, Mail, Menu, Newspaper, Scale, X } from 'lucide-react'
 import {
   NavigationMenu, NavigationMenuContent, NavigationMenuItem,
   NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger,
@@ -14,8 +14,6 @@ import {
 
 const GROUPS = [
   { name: 'Explore', feature: { title: 'How to buy', href: '#how-to-buy' }, links: [
-    { icon: Bot, title: 'Agentic ERP', href: '/agentic-erp', description: 'Model-aware orchestration across your existing systems of record.' },
-    { icon: ScrollText, title: 'Papyrus', href: '/products/papyrus', description: 'Explore Papyrus and its Classes, agents, and workflows.' },
     { icon: Layers, title: 'Capabilities', href: '/capabilities', description: 'Explore technical capabilities.' },
   ] },
   { name: 'Resources', feature: { title: 'Get the solution brief', href: '#solution-brief' }, links: [

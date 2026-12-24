@@ -19,8 +19,6 @@ interface ProductPageProps {
   params: Promise<{ slug: string }>
 }
 
-// Papyrus keeps its marketing page at /products/papyrus (a static route that takes precedence);
-// its sourced profile is served here as /products/papyrus-by-beaglabs.
 export const dynamicParams = false
 
 export function generateStaticParams() {
@@ -87,7 +85,7 @@ export default async function ProductProfilePage({ params }: ProductPageProps) {
         actions={<>
           <a href={platform.officialUrl} rel="noopener noreferrer" target="_blank" className={heroButtonSecondary}>Official site ↗</a>
           {platform.marketplaceUrl && <a href={platform.marketplaceUrl} rel="noopener noreferrer" target="_blank" className={heroButtonSecondary}>Marketplace listing ↗</a>}
-          {platform.isBeag && <Link href="/products/papyrus" className={heroButtonPrimary}>Papyrus product page →</Link>}
+          {platform.isBeag && <Link href="https://papyrus.beaglabs.com" className={heroButtonPrimary}>Papyrus product page →</Link>}
           {!platform.isBeag && comparedIn.filter((guide) => guide.kind === 'head-to-head').map((guide) => (
             <Link key={guide.slug} href={`/compare/${guide.slug}`} className={heroButtonPrimary}>Compare with Papyrus →</Link>
           ))}

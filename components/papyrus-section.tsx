@@ -30,7 +30,7 @@ export function PapyrusSection() {
             ))}
           </ul>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href="/products/papyrus" className="inline-flex items-center gap-2 border-[3px] border-[#fffaf3] bg-[#e5632f] px-6 py-3 text-xs font-black uppercase tracking-wide text-[#1a1714] shadow-[5px_5px_0_#fffaf3] hover:bg-[#fffaf3]">
+            <Link href="https://papyrus.beaglabs.com" className="inline-flex items-center gap-2 border-[3px] border-[#fffaf3] bg-[#e5632f] px-6 py-3 text-xs font-black uppercase tracking-wide text-[#1a1714] shadow-[5px_5px_0_#fffaf3] hover:bg-[#fffaf3]">
               Explore Papyrus <ArrowRight className="h-4 w-4" strokeWidth={3} />
             </Link>
             <a href="/contact" className="inline-flex items-center gap-2 border-b-2 border-[#fffaf3] pb-0.5 text-[12px] font-extrabold uppercase tracking-[.08em] hover:border-[#e5632f] hover:text-[#e5632f]">

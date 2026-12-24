@@ -5,12 +5,9 @@ import { usePathname } from 'next/navigation'
 import { ArrowRight, X } from 'lucide-react'
 import { BriefRequestForm, type BriefType } from '@/components/brief-request-form'
 
-const PAPYRUS_PAGES = ['/products/papyrus', '/agentic-erp']
-
-/** The navbar's "Request a solution brief": opens the form in a panel, with the Papyrus brief on Papyrus pages. */
+/** Offer the Papyrus brief on its product profile and the services brief elsewhere. */
 export function BriefRequestNav() {
-  const pathname = usePathname() ?? '/'
-  const briefType: BriefType = PAPYRUS_PAGES.some((page) => pathname.startsWith(page)) ? 'papyrus' : 'services'
+  const briefType: BriefType = usePathname() === '/products/papyrus-by-beaglabs' ? 'papyrus' : 'services'
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 

@@ -6,9 +6,9 @@ Official website: https://beaglabs.com/
 
 ## Core offering
 
-- [Papyrus](https://beaglabs.com/products/papyrus): Governed agentic workflows and internal applications.
-- [Document automation](https://beaglabs.com/products/papyrus#documents): Process PDF and office documents into reviewable workflows.
-- [Internal app factory](https://beaglabs.com/products/papyrus#factory): Build interfaces for internal business processes.
+- [Papyrus](https://papyrus.beaglabs.com): Governed agentic workflows and internal applications.
+- [Document automation](https://beaglabs.com/solutions/document-automation): Process PDF and office documents into reviewable workflows.
+- [Internal app factory](https://beaglabs.com/solutions/internal-app-factory): Build interfaces for internal business processes.
 - [Modernization](https://beaglabs.com/capability/modernization): Modernize legacy workflows and interfaces.
 
 ## Resources

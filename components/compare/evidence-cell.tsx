@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { EvidenceSource } from '@/components/evidence-source'
 import type { EvidenceCell as Cell, EvidenceStatus } from '@/lib/compare'
 
 const STATUS: Record<EvidenceStatus, { icon: string; className: string }> = {
@@ -40,9 +41,7 @@ export function EvidenceCell({ cell }: { cell: Cell }) {
           <ul className="mt-1 space-y-1 break-all">
             {cell.checked.map((url) => (
               <li key={url}>
-                <a href={url} rel="noopener noreferrer" target="_blank" className="underline underline-offset-2">
-                  {url.replace(/^https?:\/\//, '')}
-                </a>
+                <EvidenceSource url={url} className="underline underline-offset-2" />
               </li>
             ))}
           </ul>

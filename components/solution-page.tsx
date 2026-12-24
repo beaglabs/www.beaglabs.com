@@ -115,7 +115,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
         </div>
         <div className="flex shrink-0 flex-wrap gap-4">
           <a href="/#solution-brief" className="inline-flex items-center gap-2 border-[3px] border-[#1a1714] bg-[#1a1714] px-6 py-4 text-xs font-black uppercase text-[#fffaf3] shadow-[4px_4px_0_#fffaf3]">Request a solution brief <ArrowRight size={17} /></a>
-          <Link href="/products/papyrus" className="inline-flex items-center gap-2 border-[3px] border-[#1a1714] bg-[#fffaf3] px-6 py-4 text-xs font-black uppercase shadow-[4px_4px_0_#1a1714]">Explore Papyrus <ArrowRight size={17} /></Link>
+          <Link href="https://papyrus.beaglabs.com" className="inline-flex items-center gap-2 border-[3px] border-[#1a1714] bg-[#fffaf3] px-6 py-4 text-xs font-black uppercase shadow-[4px_4px_0_#1a1714]">Explore Papyrus <ArrowRight size={17} /></Link>
         </div>
       </div>
     </section>

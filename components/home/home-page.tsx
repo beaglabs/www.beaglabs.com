@@ -2,7 +2,6 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import { ArrowRight, ArrowUpRight, Blocks, Bot, Handshake, Landmark, Layers, ScrollText, Store, TerminalSquare } from "lucide-react"
 import { ConciergeEmail } from "./concierge"
-import { BriefRequestForm } from "@/components/brief-request-form"
 import { StripeArc, SunriseFoot } from "@/components/home/sunrise-foot"
 import { homeDescription, homeHeadline } from "@/data/home"
 import { company } from "@/data/company"
@@ -259,7 +258,7 @@ function WaysToBuy() {
   )
 }
 
-/* ------------------------------------------------------------------ Closing CTA with the brief form */
+/* ------------------------------------------------------------------ Closing CTA */
 
 function Cta() {
   return (
@@ -270,8 +269,9 @@ function Cta() {
         <h2 className={`${sectionTitle} max-w-[18ch]`}>Get the Beag Labs solution brief</h2>
         <p className="-mt-3 max-w-[36rem] text-[1.1rem] leading-[1.55] text-[#5b4a3d]">See what we build, what your team receives at each stage and how to buy our services in a four-page PDF.</p>
         <div className="w-full max-w-[34rem] rounded-md border-2 border-[#1a1714] bg-[#fffaf4] p-6 text-left shadow-[6px_6px_0_#1a1714] sm:p-8">
-          <p className={`${mono} mb-4 text-[#c2410c]`}>Solution brief · 4-page PDF</p>
-          <BriefRequestForm briefType="services" placement="hero" stacked />
+          <p className={`${mono} text-[#c2410c]`}>Solution brief · 4-page PDF</p>
+          <p className="mt-2 text-[#5b4a3d]">Email the concierge to request a copy.</p>
+          <ConciergeEmail compact subject="Beag Labs solution brief request" />
         </div>
         <Link href="/contact" className={buttonDark}>Or talk to the studio <ArrowRight className="h-4 w-4" /></Link>
       </div>

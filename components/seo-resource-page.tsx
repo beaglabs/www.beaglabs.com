@@ -9,14 +9,14 @@ import { EdgyHero, heroButtonPrimary, heroButtonSecondary } from '@/components/e
 export type SEOCard = {title:string; description:string; href:string; tag?:string}
 type Props = { eyebrow:string; title:string; intro:string; path:string; cards:SEOCard[]; heading:string; context:string; steps?:{title:string;description:string}[]; faqs?:{question:string;answer:string}[] }
 const lanes = [
- {title:'Document automation',href:'/products/papyrus#documents',Icon:FileText,description:'Transform PDFs, office files and institutional records into workflows.'},
- {title:'Internal app factory',href:'/products/papyrus#factory',Icon:Workflow,description:'Create practical business applications from requirements and existing systems.'},
+ {title:'Document automation',href:'/solutions/document-automation',Icon:FileText,description:'Transform PDFs, office files and institutional records into workflows.'},
+ {title:'Internal app factory',href:'/solutions/internal-app-factory',Icon:Workflow,description:'Create practical business applications from requirements and existing systems.'},
  {title:'Agentic modernization',href:'/capability/modernization',Icon:FileCode2,description:'Adapt legacy processes and interfaces without unnecessary replacement.'},
 ]
 export function SEOResourcePage({eyebrow,title,intro,path,cards,heading,context,steps,faqs}:Props){
  return <main className="bg-[#fdeee1] text-[#1a1714]">
   <AnnouncementBanner/>
-  <EdgyHero background="ember" size="md" breadcrumb={<Breadcrumbs items={[{name:'Home',url:'/'},{name:eyebrow,url:path}]}/>} eyebrow={eyebrow} before={splitHeadline(title)[0]} slab={splitHeadline(title)[1]} description={intro} actions={<><Link className={heroButtonPrimary} href="/products/papyrus">Explore Papyrus →</Link><Link className={heroButtonSecondary} href="/contact">Discuss your workflow →</Link></>} />
+  <EdgyHero background="ember" size="md" breadcrumb={<Breadcrumbs items={[{name:'Home',url:'/'},{name:eyebrow,url:path}]}/>} eyebrow={eyebrow} before={splitHeadline(title)[0]} slab={splitHeadline(title)[1]} description={intro} actions={<><Link className={heroButtonPrimary} href="https://papyrus.beaglabs.com">Explore Papyrus →</Link><Link className={heroButtonSecondary} href="/contact">Discuss your workflow →</Link></>} />
   <section className="border-b-[3px] border-[#1a1714] bg-[#fffaf3] px-6 py-16 lg:px-9">
     <div className="mx-auto max-w-[1440px]">
       <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#ae420f]">Three connected capabilities</span>
@@ -34,7 +34,7 @@ export function SEOResourcePage({eyebrow,title,intro,path,cards,heading,context,
   </div></section>
   {steps?.length ? <section className="border-b-[3px] border-[#1a1714] bg-[#fffaf3] px-6 py-16 lg:px-9"><div className="mx-auto max-w-[1440px]"><h2 className="text-[length:min(2.25rem,9vw)] leading-[1.1] font-black">How the workflow fits together</h2><div className="mt-8 grid gap-4 md:grid-cols-3">{steps.map((s,i)=><article key={s.title} className="border-[3px] border-[#1a1714] p-6"><span className="font-mono text-xl font-black text-[#b13d08]">{String(i+1).padStart(2,'0')}</span><h3 className="mt-5 text-xl font-bold">{s.title}</h3><p className="mt-3 text-sm leading-6 text-[#4a3d33]">{s.description}</p></article>)}</div></div></section>:null}
   {faqs?.length ? <section className="border-b-[3px] border-[#1a1714] px-6 py-16 lg:px-9"><div className="mx-auto max-w-[1000px]"><h2 className="text-[length:min(2.25rem,9vw)] leading-[1.1] font-black">Common questions</h2><div className="mt-8 space-y-3">{faqs.map(f=><details key={f.question} className="group border-[3px] border-[#1a1714] bg-[#fffaf3] p-5"><summary className="cursor-pointer font-bold marker:text-[#e5632f]">{f.question}</summary><p className="mt-4 text-sm leading-7 text-[#4a3d33]">{f.answer}</p></details>)}</div></div></section>:null}
-  <section className="bg-[#e5632f] px-6 py-16 lg:px-9"><div className="mx-auto max-w-[1440px]"><h2 className="max-w-[850px] text-[length:min(2.25rem,9vw)] leading-[1.1] font-black lg:text-6xl">Modernize the work. Keep control of the environment.</h2><p className="mt-5 max-w-[750px] text-base font-medium leading-7">Papyrus brings document workflows, application creation and legacy integration together in a customer-hosted agentic environment.</p><Link href="/products/papyrus" className="nb-btn-white mt-8 inline-flex px-6 py-3 text-xs uppercase">See the platform →</Link></div></section>
+  <section className="bg-[#e5632f] px-6 py-16 lg:px-9"><div className="mx-auto max-w-[1440px]"><h2 className="max-w-[850px] text-[length:min(2.25rem,9vw)] leading-[1.1] font-black lg:text-6xl">Modernize the work. Keep control of the environment.</h2><p className="mt-5 max-w-[750px] text-base font-medium leading-7">Papyrus brings document workflows, application creation and legacy integration together in a customer-hosted agentic environment.</p><Link href="https://papyrus.beaglabs.com" className="nb-btn-white mt-8 inline-flex px-6 py-3 text-xs uppercase">See the platform →</Link></div></section>
   <SiteFooter/>
  </main>
 }

@@ -16,7 +16,7 @@ Work with PDFs and office documents, extract or normalize information, and suppo
 
 ### Internal app factory
 
-Create internal web interfaces and business applications based on existing organizational processes. See https://beaglabs.com/products/papyrus#factory.
+Create internal web interfaces and business applications based on existing organizational processes. See https://beaglabs.com/solutions/internal-app-factory.
 
 ### Legacy modernization
 
@@ -29,7 +29,7 @@ Customer-hosted deployment and operator controls are central to the offering. Th
 ## Official resources
 
 - Website: https://beaglabs.com/
-- Papyrus: https://beaglabs.com/products/papyrus
+- Papyrus: https://papyrus.beaglabs.com
 - Capabilities: https://beaglabs.com/capabilities
 - Use cases: https://beaglabs.com/use-cases
 - Contact: https://beaglabs.com/contact

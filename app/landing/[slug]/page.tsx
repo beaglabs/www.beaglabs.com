@@ -84,7 +84,7 @@ export default async function LandingDetailPage({ params }: LandingPageProps) {
         description={page.heroDescription}
         actions={<>
           <a href="/contact" className={heroButtonPrimary}>Talk to us <span className="text-lg">&rarr;</span></a>
-          <a href="/products/papyrus" className={heroButtonSecondary}>See Papyrus</a>
+          <a href="https://papyrus.beaglabs.com" className={heroButtonSecondary}>See Papyrus</a>
         </>}
         aside={<PhotoSlide slides={page.heroSlides} />}
       />

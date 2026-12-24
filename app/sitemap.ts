@@ -5,7 +5,6 @@ import { GET_ALL_BLOG_SLUGS, GET_ALL_BLOG_CATEGORIES, GET_ALL_BLOG_TAGS } from '
 const BASE_URL = 'https://beaglabs.com'
 
 const staticRoutes: MetadataRoute.Sitemap = [
-  { url: `${BASE_URL}/agentic-erp`, changeFrequency: 'weekly', priority: 0.95 },
   ...['numeric','odoo','dynamics-365','netsuite','zapier','n8n'].map(slug => ({ url: `${BASE_URL}/compare/${slug}`, changeFrequency: 'monthly' as const, priority: 0.75 })),
   { url: `${BASE_URL}/solutions/agentic-back-office`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${BASE_URL}/solutions/agentic-modernization-factory`, changeFrequency: 'monthly', priority: 0.9 },
@@ -19,7 +18,6 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/solutions/document-automation`, changeFrequency: 'monthly', priority: 0.85 },
   { url: `${BASE_URL}/solutions/internal-app-factory`, changeFrequency: 'monthly', priority: 0.85 },
   { url: `${BASE_URL}/solutions/agentic-modernization`, changeFrequency: 'monthly', priority: 0.85 },
-  { url: `${BASE_URL}/products/papyrus`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${BASE_URL}/contact`, changeFrequency: 'monthly', priority: 0.6 },
   { url: `${BASE_URL}/support`, changeFrequency: 'yearly', priority: 0.4 },
   { url: `${BASE_URL}/support/commercial`, changeFrequency: 'yearly', priority: 0.4 },

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { AnnouncementBanner } from '@/components/announcement-banner'
 import { Breadcrumbs } from '@/components/breadcrumbs'
 import { ClaimDiagram } from '@/components/claims/claim-diagram'
+import { EvidenceSource } from '@/components/evidence-source'
 import { SiteFooter } from '@/components/site-footer'
 import { claims, getClaim } from '@/lib/claims'
 import { pageMetadata } from '@/lib/seo'
@@ -71,7 +72,7 @@ export default async function ClaimPage({ params }: ClaimPageProps) {
           <ClaimDiagram claim={claim} />
           <dl className="mt-8 grid gap-px border-2 border-[#1a1714] bg-[#1a1714] sm:grid-cols-2">
             {[
-              ['Source', <a key="s" href={claim.source} rel="noopener noreferrer" target="_blank" className="break-all font-bold underline underline-offset-4">{claim.source.replace(/^https?:\/\//, '')} ↗</a>],
+              ['Source', <EvidenceSource url={claim.source} className="break-all font-bold underline underline-offset-4" showArrow />],
               ['Where in the source', claim.sourceLocator || 'Not recorded'],
               ['Source organization', claim.sourceOrganization],
               ['Evidence type', claim.evidenceType || 'Not recorded'],

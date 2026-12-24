@@ -60,7 +60,7 @@ export default function PapyrusDocs() {
       <aside className="hidden lg:block">
         <div className="sticky top-28 space-y-7">
           <div className="border-b border-[#e2e7ed] pb-6">
-            <Link href="/products/papyrus" className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#748197] hover:text-[#f15c24]">← Papyrus</Link>
+            <Link href="https://papyrus.beaglabs.com" className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#748197] hover:text-[#f15c24]">← Papyrus</Link>
             <p className="mt-4 text-lg font-bold tracking-tight">Developer docs</p>
             <p className="mt-1 text-xs text-[#7b8798]">Configuration & API</p>
           </div>
@@ -136,7 +136,7 @@ curl -H "Authorization: Bearer <pap_key_token>" \\
         <Section id="deployment" eyebrow="06 / Operations" title="Deploy with evidence">
           <p>Configuration can be version controlled and reviewed without storing secret values. Papyrus exposes configuration provenance, server-side audit events, offline licensing, and profile controls; customers remain responsible for authorized networks, identity configuration, approved cryptography, model endpoints, storage protection, and operational accreditation.</p>
           <ul className="list-disc space-y-1 pl-6"><li>Pin the application release and config schema version.</li><li>Validate <code>papyrus.yaml</code> with <code>--check-config</code> before startup.</li><li>Keep model gateways and integration credentials within approved infrastructure.</li><li>Test access controls and workflow approvals before production use.</li><li>Retain configuration digests and audit evidence under customer policy.</li></ul>
-          <div className="flex flex-wrap gap-4 pt-3 text-sm font-semibold"><Link href="/products/papyrus" className="text-[#254eab] underline underline-offset-4">Papyrus product →</Link><Link href="/support" className="text-[#254eab] underline underline-offset-4">Support →</Link></div>
+          <div className="flex flex-wrap gap-4 pt-3 text-sm font-semibold"><Link href="https://papyrus.beaglabs.com" className="text-[#254eab] underline underline-offset-4">Papyrus product →</Link><Link href="/support" className="text-[#254eab] underline underline-offset-4">Support →</Link></div>
         </Section>
       </article>
       <aside className="hidden xl:block"><div className="sticky top-28 border-l border-[#e4e9f0] pl-5"><p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#8b97aa]">On this page</p><nav className="mt-4 flex flex-col gap-3 text-[12px] text-[#718095]">{sections.map(([id,label])=><a key={id} href={`#${id}`} className="hover:text-[#e85927]">{label}</a>)}</nav></div></aside>

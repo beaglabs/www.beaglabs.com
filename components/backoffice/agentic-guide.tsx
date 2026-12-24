@@ -43,7 +43,7 @@ export function AgenticGuide({ mode }: { mode: Mode }) {
     <EdgyHero
       background="ember"
       size="md"
-      breadcrumb={<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Papyrus', url: '/products/papyrus' }, { name: title, url: path }]} />}
+      breadcrumb={<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Papyrus', url: 'https://papyrus.beaglabs.com' }, { name: title, url: path }]} />}
       eyebrow={factory ? 'Existing systems. A clearer front door.' : 'Documents. Decisions. Done with care.'}
       before={title.split(' ')[0]}
       slab={title.split(' ').slice(1).join(' ')}
